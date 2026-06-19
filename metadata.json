@@ -1,0 +1,8 @@
+{
+  "name": "MyEduConnect",
+  "description": "An online learning platform serving secondary school students, teachers, and school administrators, styled with a sophisticated Malaysian edtech aesthetic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

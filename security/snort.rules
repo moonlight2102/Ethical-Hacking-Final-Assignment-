@@ -1,0 +1,12 @@
+# Custom Snort IDS Rules for Phase 4 Attacking Vectors
+# Designed for MyEduConnect Edtech Security Audit
+# Location: /security/snort.rules
+
+# Rule 1: Detect Stored XSS Payload injections in HTTP POST requests (e.g. course review comments)
+alert tcp any any -> $HOME_NET 3000 (msg:"MyEduConnect IDS Alert: Malicious STORED XSS Script Tag Injection Detected"; flow:to_server,established; content:"POST"; http_method; content:"<script>"; nocase; pcre:"/<script[^>]*>/i"; sid:1000001; rev:1; classtype:web-application-attack;)
+
+# Rule 2: Detect Sensitive Data Exposure - Direct unauthorized HTTP requests to view db.json
+alert tcp any any -> $HOME_NET 3000 (msg:"MyEduConnect IDS Alert: Unauthorized Attempt to Access Sensitive File db.json"; flow:to_server,established; content:"GET"; http_method; content:"/db.json"; nocase; sid:1000002; rev:1; classtype:attempted-recon;)
+
+# Rule 3: Detect Unrestricted Service Exposure SSH scanning or brute-force connection attempts on Port 22
+alert tcp any any -> $HOME_NET 22 (msg:"MyEduConnect IDS Alert: SSH Port Scanning / Brute-force Connection Signature Detected"; flow:to_server,established; flags:S; threshold:type threshold, track by_src, count 5, seconds 30; sid:1000003; rev:1; classtype:attempted-recon;)
